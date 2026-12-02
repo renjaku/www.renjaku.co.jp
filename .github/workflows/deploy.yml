@@ -9,32 +9,35 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
-    - name: Checkout
-      uses: actions/checkout@v4
-      with:
-        fetch-depth: 0  # for sitemap.xml generation
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # for sitemap.xml generation
+          persist-credentials: false
 
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: 22
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
 
-    - name: Install Dependencies
-      run: npm install
+      - name: Install Dependencies
+        run: npm ci
 
-    - name: Build
-      run: npm run build
-      env:
-        VITE_GA_ID: ${{ vars.GA_ID }}
-        VITE_INQUIRY_ENDPOINT_URL: ${{ vars.INQUIRY_ENDPOINT_URL }}
-        SITE_URL: ${{ vars.SITE_URL }}
+      - name: Build
+        run: npm run build
+        env:
+          VITE_GA_ID: ${{ vars.GA_ID }}
+          VITE_INQUIRY_ENDPOINT_URL: ${{ vars.INQUIRY_ENDPOINT_URL }}
+          SITE_URL: ${{ vars.SITE_URL }}
 
-    - name: Upload
-      uses: actions/upload-pages-artifact@v3
-      with:
-        path: build/client
+      - name: Upload
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/client
 
   deploy:
     # Add a dependency to the build job
@@ -55,4 +58,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4 # or specific "vX.X.X" version tag for this action
+        uses: actions/deploy-pages@v5 # or specific "vX.X.X" version tag for this action

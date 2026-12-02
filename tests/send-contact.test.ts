@@ -1,48 +1,49 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { test } from "node:test";
-import { runInNewContext } from "node:vm";
-import ts from "typescript";
+import { afterEach, mock, test } from "node:test";
+import { sendContact, type ContactFeedback } from "../app/lib/send-contact.ts";
 
-const source = readFileSync(new URL("../app/lib/send-contact.ts", import.meta.url), "utf8");
-const { outputText } = ts.transpileModule(source, {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-});
+afterEach(() => mock.restoreAll());
 const responseDate = "2026-11-08T06:02:06.714Z";
 const endpoint = "https://script.google.com/macros/s/test-deployment/exec";
 const successMessage = "送信が完了しました。内容を確認のうえ、ご連絡いたします。";
 
-function setup({ values = {}, categoryLabel, response = { success: true, date: responseDate }, ok = true, fetchImpl } = {}) {
+type MockRequest = { body: URLSearchParams; signal: AbortSignal } & RequestInit;
+type MockResponse = Pick<Response, "ok"> & { json: () => Promise<unknown> };
+type SetupOptions = {
+  values?: Partial<Record<"name" | "email" | "category" | "message", string>>;
+  categoryLabel?: string;
+  response?: unknown;
+  ok?: boolean;
+  fetchImpl?: (url: string, options: MockRequest) => Promise<MockResponse>;
+};
+
+function setup({ values = {}, categoryLabel, response = { success: true, date: responseDate }, ok = true, fetchImpl }: SetupOptions = {}) {
+  const category = values.category ?? " dev ";
   const fields = {
-    name: { value: " テスト太郎 " },
-    email: { value: " test@example.test " },
-    category: { value: " dev " },
-    message: { value: " 制作費用と納期の目安を教えてください。\n追加の相談です。 " },
+    name: { value: values.name ?? " テスト太郎 " },
+    email: { value: values.email ?? " test@example.test " },
+    category: { value: category, selectedOptions: [{
+      label: categoryLabel ?? (category.trim() === "dev" ? " 開発のご相談・お見積り " : category),
+    }] },
+    message: { value: values.message ?? " 制作費用と納期の目安を教えてください。\n追加の相談です。 " },
   };
-  for (const [key, value] of Object.entries(values)) fields[key].value = value;
-  fields.category.selectedOptions = [{
-    label: categoryLabel ?? (fields.category.value.trim() === "dev" ? " 開発のご相談・お見積り " : fields.category.value),
-  }];
   const originalValues = Object.fromEntries(Object.entries(fields).map(([key, field]) => [key, field.value]));
   const fieldset = { disabled: false };
-  const requests = [];
-  const messages = [];
-  const feedbackChanges = [];
-  const sendingChanges = [];
+  const requests: { url: string; options: MockRequest }[] = [];
+  const messages: string[] = [];
+  const feedbackChanges: (ContactFeedback | null)[] = [];
+  const sendingChanges: boolean[] = [];
   const controller = new AbortController();
-  const exports = {};
-  runInNewContext(outputText, {
-    exports,
-    URLSearchParams,
-    AbortSignal: { timeout(ms) { assert.equal(ms, 30_000); return controller.signal; } },
-    window: { alert() { throw new Error("Unexpected alert"); } },
-    fetch: async (url, options) => {
-      assert.equal(fieldset.disabled, true);
-      assert.equal(sendingChanges.at(-1), true);
-      requests.push({ url, options });
-      if (fetchImpl) return fetchImpl(url, options);
-      return { ok, status: ok ? 200 : 500, json: async () => response };
-    },
+  mock.method(AbortSignal, "timeout", (ms: number) => {
+    assert.equal(ms, 30_000);
+    return controller.signal;
+  });
+  mock.method(globalThis, "fetch", async (url: string, options: MockRequest) => {
+    assert.equal(fieldset.disabled, true);
+    assert.equal(sendingChanges.at(-1), true);
+    requests.push({ url, options });
+    if (fetchImpl) return fetchImpl(url, options);
+    return { ok, status: ok ? 200 : 500, json: async () => response };
   });
   const selectors = {
     fieldset,
@@ -51,10 +52,13 @@ function setup({ values = {}, categoryLabel, response = { success: true, date: r
     "textarea[name=message]": fields.message,
     "select[name=category]": fields.category,
   };
-  const event = { preventDefault() {}, currentTarget: { querySelector: (selector) => selectors[selector] } };
+  const event = {
+    preventDefault() {},
+    currentTarget: { querySelector: (selector: keyof typeof selectors) => selectors[selector] },
+  } as unknown as Parameters<typeof sendContact>[0];
   return {
     fields, fieldset, requests, messages, controller, sendingChanges, feedbackChanges,
-    submit: (url = endpoint) => exports.sendContact(event, url, {
+    submit: (url = endpoint) => sendContact(event, url, {
       onSendingChange: (sending) => sendingChanges.push(sending),
       onFeedback: (feedback) => {
         feedbackChanges.push(feedback ? { ...feedback } : null);
@@ -66,9 +70,11 @@ function setup({ values = {}, categoryLabel, response = { success: true, date: r
       assert.equal(fieldset.disabled, false);
       assert.deepEqual(sendingChanges, Array.from({ length: requests.length }, () => [true, false]).flat());
       assert.equal(feedbackChanges[0], null);
-      assert.equal(feedbackChanges.at(-1).type, messages.at(-1) === successMessage ? "success" : "error");
-      if (feedbackChanges.at(-1).type === "error") {
-        assert.equal(feedbackChanges.at(-1).receipt, undefined);
+      const feedback = feedbackChanges.at(-1);
+      assert.ok(feedback);
+      assert.equal(feedback.type, messages.at(-1) === successMessage ? "success" : "error");
+      if (feedback.type === "error") {
+        assert.equal("receipt" in feedback, false);
       }
     },
   };
@@ -110,7 +116,7 @@ for (const [field, value] of [
   ["email", "a".repeat(242) + "@example.test"],
   ["category", "a".repeat(101)], ["message", "a".repeat(10_001)],
   ["message", "😀".repeat(5_001)],
-]) {
+] as const) {
   test(`rejects invalid ${field} (length ${value.length}) before sending`, async () => {
     const form = setup({ values: { [field]: value } });
     await form.submit();
@@ -223,16 +229,17 @@ test("prevents repeated submissions while pending and restores the form after ti
 });
 
 test("keeps the result after sending ends and clears it only for the next attempt", async () => {
-  let resolveResponse;
+  let resolveResponse!: (response: MockResponse) => void;
   const form = setup({ fetchImpl: () => new Promise((resolve) => { resolveResponse = resolve; }) });
   const first = form.submit();
-  assert.deepEqual(form.feedbackChanges, [null]);
+  assert.deepEqual(form.feedbackChanges.slice(), [null]);
   resolveResponse({ ok: true, json: async () => ({ success: true, date: responseDate }) });
   await first;
   assert.equal(form.feedbackChanges.length, 2);
-  assert.equal(form.feedbackChanges[1].type, "success");
-  assert.equal(form.feedbackChanges[1].message, successMessage);
-  assert.ok(form.feedbackChanges[1].receipt);
+  const feedback = form.feedbackChanges[1];
+  assert.ok(feedback?.type === "success");
+  assert.equal(feedback.message, successMessage);
+  assert.ok(feedback.receipt);
   await Promise.resolve();
   assert.equal(form.feedbackChanges.length, 2);
 
@@ -243,19 +250,21 @@ test("keeps the result after sending ends and clears it only for the next attemp
   assert.equal(form.feedbackChanges.length, changeCount);
   resolveResponse({ ok: true, json: async () => ({ success: false, error: "Invalid email address", date: responseDate }) });
   await second;
-  assert.equal(form.feedbackChanges.at(-1).type, "error");
+  assert.equal(form.feedbackChanges.at(-1)?.type, "error");
   form.assertPreserved();
 });
 
 test("receipt contains the sent snapshot even if inputs change before or after the response", async () => {
-  let resolveResponse;
+  let resolveResponse!: (response: MockResponse) => void;
   const form = setup({ fetchImpl: () => new Promise((resolve) => { resolveResponse = resolve; }) });
   const pending = form.submit();
   const sentValues = Object.fromEntries(form.requests[0].options.body);
   form.fields.message.value = "応答前に書き換えた本文";
   resolveResponse({ ok: true, json: async () => ({ success: true, date: responseDate }) });
   await pending;
-  const receipt = form.feedbackChanges.at(-1).receipt;
+  const feedback = form.feedbackChanges.at(-1);
+  assert.ok(feedback?.type === "success");
+  const receipt = feedback.receipt;
   const { sentAt, ...values } = receipt;
   assert.deepEqual({ ...values }, sentValues);
   assert.equal(sentAt, responseDate);
@@ -270,20 +279,21 @@ test("uses the API response date for feedback and the receipt", async () => {
   const form = setup({ response: { success: true, date } });
   await form.submit();
   const feedback = form.feedbackChanges.at(-1);
+  assert.ok(feedback?.type === "success");
   assert.equal(feedback.responseDate, date);
   assert.equal(feedback.receipt.sentAt, date);
   form.assertPreserved();
 });
 
-test("preserves the response date on API errors without creating a receipt", async () => {
-  const date = "2026-11-08T06:02:06.714Z";
-  for (const error of ["Invalid email address", "Unknown server error"]) {
+for (const error of ["Invalid email address", "Unknown server error"]) {
+  test(`preserves the response date without creating a receipt: ${error}`, async () => {
+    const date = "2026-11-08T06:02:06.714Z";
     const form = setup({ response: { success: false, error, date } });
     await form.submit();
     const feedback = form.feedbackChanges.at(-1);
-    assert.equal(feedback.type, "error");
+    assert.ok(feedback?.type === "error");
     assert.equal(feedback.responseDate, date);
-    assert.equal(feedback.receipt, undefined);
+    assert.equal("receipt" in feedback, false);
     form.assertPreserved();
-  }
-});
+  });
+}

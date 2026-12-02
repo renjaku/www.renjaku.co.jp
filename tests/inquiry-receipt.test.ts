@@ -1,16 +1,7 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { runInNewContext } from "node:vm";
-import ts from "typescript";
+import { formatInquiryReceipt } from "../app/lib/inquiry-receipt.ts";
 
-const source = readFileSync(new URL("../app/lib/inquiry-receipt.ts", import.meta.url), "utf8");
-const { outputText } = ts.transpileModule(source, {
-  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
-});
-const exports = {};
-runInNewContext(outputText, { exports });
-const { formatInquiryReceipt } = exports;
 const receipt = {
   sentAt: "2026-11-08T15:04:05.000Z",
   name: "田中 太郎",
