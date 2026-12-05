@@ -26,7 +26,7 @@ export default function HomeRoute() {
   const [feedback, setFeedback] = useState<ContactFeedback | null>(null);
   const schemas = createSchemas(site);
   return (
-    <main>
+    <main className="home">
       {schemas.map((schema, index) => (
         <script
           key={index}
@@ -34,14 +34,17 @@ export default function HomeRoute() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
         />
       ))}
-      <section className="hero">
+      <section className="hero" aria-labelledby="hero-title">
         <div className="container">
-          <h1>Web デザインやシステム開発を承っております</h1>
+          <h1 id="hero-title">
+            デザインや<wbr />システム開発を<br />
+            承っております
+          </h1>
           <p>
-            連雀株式会社は、Web システム開発・サイト制作・デザインを通じてお客様のビジネスをサポートします。
+            デザインと開発を手がける少人数のチームです。Webサイトや業務システムを、構想から実装まで一緒につくります。
           </p>
           <a className="cta-btn" href="#contact">
-            お問い合わせ
+            お問い合わせ <span aria-hidden="true">→</span>
           </a>
         </div>
       </section>
@@ -49,7 +52,7 @@ export default function HomeRoute() {
       <section className="section services" id="services">
         <div className="container">
           <div className="section-head">
-            <h2>Services</h2>
+            <h2 lang="en">Services</h2>
             <p>提供しているサービス</p>
           </div>
           <div className="service-cards">
@@ -76,7 +79,7 @@ export default function HomeRoute() {
       <section className="section profile" id="profile">
         <div className="container">
           <div className="section-head">
-            <h2>Profile</h2>
+            <h2 lang="en">Profile</h2>
             <p>会社概要</p>
           </div>
           <dl className="profile-table">
@@ -177,7 +180,7 @@ export default function HomeRoute() {
       <section className="section contact" id="contact">
         <div className="container">
           <div className="section-head">
-            <h2>Contact</h2>
+            <h2 lang="en">Contact</h2>
             <p>お問い合わせ</p>
           </div>
           <form onSubmit={(event) => sendContact(event, INQUIRY_ENDPOINT_URL, {

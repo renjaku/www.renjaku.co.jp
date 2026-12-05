@@ -1,6 +1,5 @@
 :root {
   --bg: #ffffff;
-  --surface: #f9fafb;
   --text: #0d0d0d;
   --muted: #6b7280;
   --subtle: #9ca3af;
@@ -131,54 +130,98 @@ a {
 }
 
 .hero {
-  background: var(--surface);
+  --hero-accent: #183cc2;
+  background: var(--bg);
 }
 
 .hero .container {
-  min-height: 300px;
-  padding: 60px 0;
-  display: grid;
-  place-content: center;
-  gap: 20px;
-  text-align: center;
+  padding-block: 44px 48px;
 }
 
 .hero h1 {
   margin: 0;
-  font-size: 24px;
-  line-height: 1.4;
-  color: var(--ink);
+  color: var(--text);
+  font-size: clamp(1.875rem, 8.8vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.19;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .hero p {
-  margin: 0 auto;
-  max-width: 600px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.7;
+  margin: 22px 0 0;
+  max-width: 26em;
+  color: #454c5c;
+  font-size: 0.9375rem;
+  line-height: 1.9;
+  line-break: strict;
+  overflow-wrap: anywhere;
 }
 
-.cta-btn {
+.hero .cta-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 100%;
-  max-width: 320px;
-  height: 46px;
-  margin: 0 auto;
-  background: var(--footer-bg);
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: 26px;
+  min-height: 50px;
+  padding: 8px 19px;
+  background: var(--text);
   color: #fff;
   text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.hero .cta-btn:is(:hover, :focus-visible) {
+  background: var(--hero-accent);
+}
+
+.hero .cta-btn:focus-visible {
+  outline: 2px solid var(--hero-accent);
+  outline-offset: 4px;
+}
+
+.hero .cta-btn span {
+  font-family: system-ui, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+@media screen and (min-width: 48rem) {
+  .hero .container {
+    padding-block: clamp(64px, 7vw, 108px);
+    text-align: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.25rem, 4.85vw, 4rem);
+  }
+
+  .hero p {
+    margin: 28px auto 0;
+    max-width: 32em;
+    font-size: 1rem;
+  }
+
+  .hero .cta-btn {
+    margin-top: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero .cta-btn {
+    transition: background-color 180ms ease;
+  }
 }
 
 .section {
   padding: 48px 0;
 }
 
-.profile {
-  background: var(--surface);
+.home .section {
+  padding-block: 56px;
 }
 
 .section-head {
@@ -193,22 +236,51 @@ a {
   font-size: 24px;
 }
 
+.section-head h2:lang(en) {
+  font-family: Arial, sans-serif;
+}
+
 .section-head p {
   margin: 0;
   color: var(--muted);
   font-size: 13px;
 }
 
+.services {
+  background: #f9fafb;
+}
+
+.home .services {
+  padding-block: 72px;
+}
+
+.services .section-head {
+  margin-bottom: 40px;
+}
+
+.services .section-head h2 {
+  color: var(--text);
+}
+
+.contact .section-head h2 {
+  color: #fff;
+}
+
+.contact .section-head p {
+  color: #d1d5db;
+}
+
 .service-cards {
   display: grid;
-  gap: 16px;
+  gap: 24px;
 }
 
 .service-card {
-  border: 1.5px solid var(--line);
-  padding: 24px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 32px;
   display: grid;
-  gap: 12px;
+  gap: 16px;
 }
 
 .service-card .emoji {
@@ -218,7 +290,11 @@ a {
 
 .service-card h3 {
   margin: 0;
-  font-size: 16px;
+  color: var(--ink);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 
 .service-card p {
@@ -235,40 +311,33 @@ a {
 
 .profile-table {
   margin: 0;
-  border: 1.5px solid var(--line);
-  background: #fff;
+  border-top: 1px solid var(--line);
 }
 
 .profile-table > div {
   display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
-  min-height: 52px;
+  grid-template-columns: minmax(0, min(36%, 10rem)) minmax(0, 1fr);
+  column-gap: 16px;
+  padding-block: 16px;
   border-bottom: 1px solid var(--line);
-}
-
-.profile-table > div:last-child {
-  border-bottom: 0;
 }
 
 .profile-table dt,
 .profile-table dd {
   margin: 0;
-  padding: 14px;
-  font-size: 12px;
+  overflow-wrap: anywhere;
 }
 
 .profile-table dt {
-  display: flex;
-  align-items: center;
   color: #374151;
-  font-weight: 500;
-  background: var(--surface);
-  border-right: 1px solid var(--line);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.55;
 }
 
 .profile-table dd {
   display: grid;
-  align-content: center;
+  align-content: start;
   color: var(--ink);
   font-size: 13px;
   line-height: 1.55;
@@ -284,12 +353,10 @@ a {
 }
 
 .profile-table .address-row dd {
-  align-content: start;
   gap: 8px;
 }
 
 .profile-table .links-row dd {
-  display: grid;
   gap: 6px;
 }
 
@@ -312,6 +379,12 @@ a {
   text-decoration: underline;
 }
 
+.contact {
+  background: var(--footer-bg);
+  color: #fff;
+  border-bottom: 1px solid #3f3f46;
+}
+
 .contact form {
   max-width: 560px;
 }
@@ -326,7 +399,6 @@ a {
 }
 
 .contact label {
-  color: #374151;
   font-size: 13px;
   font-weight: 500;
   margin-top: 0;
@@ -368,12 +440,16 @@ a {
   margin-top: 14px;
   width: 100%;
   height: 46px;
-  border: 0;
+  border: 1px solid #fff;
   background: var(--footer-bg);
   color: #fff;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+}
+
+.contact button:enabled:hover {
+  background: #1f2937;
 }
 
 .contact fieldset:disabled button {
@@ -393,7 +469,6 @@ a {
 .contact-status {
   min-height: 1.5em;
   margin: 8px 0 0;
-  color: var(--ink);
   font-size: 13px;
 }
 
@@ -448,8 +523,8 @@ a {
   background: #f3f4f6;
 }
 
-.contact-receipt-download:focus-visible {
-  outline: 2px solid currentColor;
+.contact :is(input, textarea, select, button, .contact-receipt-download):focus-visible {
+  outline: 2px solid #93c5fd;
   outline-offset: 3px;
 }
 
@@ -501,23 +576,28 @@ a {
     display: none;
   }
 
-  .hero .container {
-    padding: 80px 0;
-    min-height: 318px;
-    gap: 16px;
-  }
-
   .hero h1 {
-    font-size: 32px;
-    letter-spacing: -0.02em;
+    font-size: clamp(3.25rem, 5.15vw, 4.375rem);
   }
 
   .hero p {
-    font-size: 16px;
+    font-size: 1.125rem;
+  }
+
+  .hero .cta-btn {
+    font-size: 0.9375rem;
   }
 
   .section {
     padding: 64px 0;
+  }
+
+  .home .section {
+    padding-block: 72px;
+  }
+
+  .home .services {
+    padding-block: 96px;
   }
 
   .section-head {
@@ -526,67 +606,70 @@ a {
   }
 
   .section-head h2 {
-    font-size: 28px;
-    letter-spacing: -0.02em;
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
   }
 
   .section-head p {
-    font-size: 14px;
+    font-size: 1rem;
+  }
+
+  .services .section-head {
+    margin-bottom: 48px;
   }
 
   .service-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+    gap: 32px;
   }
 
   .service-card {
-    padding: 28px;
-    gap: 16px;
+    padding: 40px;
+    gap: 20px;
   }
 
   .service-card .emoji {
     font-size: 32px;
   }
 
-  .service-card h3 {
-    font-size: 18px;
-  }
-
   .service-card p {
-    font-size: 13px;
+    color: #454c5c;
+    font-size: 1rem;
+    line-height: 1.75;
   }
 
   .service-card .meta {
-    font-size: 14px;
+    color: var(--muted);
+    font-size: 0.9375rem;
   }
 
   .profile-table > div {
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: 15rem minmax(0, 1fr);
+    column-gap: 24px;
   }
 
-  .profile-table dt,
+  .profile-table dt {
+    font-size: 0.9375rem;
+  }
+
   .profile-table dd {
-    font-size: 14px;
-    padding: 0 24px;
-    min-height: 52px;
+    font-size: 1rem;
+    line-height: 1.65;
   }
 
-  .profile-table .links-row dt,
-  .profile-table .links-row dd {
-    min-height: 76px;
+  .contact label,
+  .contact .contact-status,
+  .contact .contact-receipt {
+    font-size: 0.9375rem;
   }
 
-  .profile-table .address-row dt,
-  .profile-table .address-row dd {
-    min-height: 76px;
-  }
-
-  .profile-table .address-row dd {
-    padding: 14px 24px;
-  }
-
-  .profile-table .links-row dd {
-    padding: 14px 24px;
+  .contact input,
+  .contact textarea,
+  .contact select,
+  .contact button {
+    font-size: 1rem;
   }
 
   .site-footer .container {
