@@ -1,5 +1,5 @@
 type SiteData = {
-  title: string;
+  corporateName: string;
   url: string;
   contactPage: string;
   corporateNumber: string;
@@ -21,7 +21,7 @@ export function createSchemas(site: SiteData) {
     {
       "@context": "https://schema.org",
       "@type": "Organization",
-      name: site.title,
+      name: site.corporateName,
       url: site.url,
       address: {
         "@type": "PostalAddress",
