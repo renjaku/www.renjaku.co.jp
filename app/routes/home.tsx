@@ -61,7 +61,7 @@ export default function HomeRoute() {
               <h3>システム開発</h3>
               <p className="meta">Python / TypeScript / etc.</p>
               <p>
-                Webアプリケーションや業務システムの設計・開発を承ります。スケーラブルで保守性の高いシステムを構築します。
+                Webアプリケーションや業務システムの設計・開発を承ります。事業の規模と予算に合った、保守しやすいシステムをつくります。
               </p>
             </article>
             <article className="service-card">
@@ -72,6 +72,50 @@ export default function HomeRoute() {
                 ウェブサイトのデザインからロゴ制作、アプリのUIデザインまで幅広く対応いたします。
               </p>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section cases" id="cases">
+        <div className="container">
+          <div className="section-head">
+            <h2 lang="en">Solutions</h2>
+            <p>ご相談の例</p>
+          </div>
+          <ul className="case-cards">
+            <li className="case-card">
+              <p className="case-label">デザイン・開発</p>
+              <h3>サイト制作・リニューアル</h3>
+              <p>Web サイトを新しくつくりたい、今のサイトを見直したい。</p>
+            </li>
+            <li className="case-card">
+              <p className="case-label">デザイン</p>
+              <h3>UI/UX の改善</h3>
+              <p>アプリや業務システムの画面を使いやすくしたい。</p>
+            </li>
+            <li className="case-card">
+              <p className="case-label">開発</p>
+              <h3>改修・保守</h3>
+              <p>既存のシステムやサイトの改修・保守を頼みたい。</p>
+            </li>
+            <li className="case-card">
+              <p className="case-label">開発</p>
+              <h3>台帳・申請の Web 化</h3>
+              <p>Excel や紙で管理している台帳や申請を、Web で入力・確認できるようにしたい。</p>
+            </li>
+            <li className="case-card">
+              <p className="case-label">開発</p>
+              <h3>データ連携・自動化</h3>
+              <p>業務サービスどうしのデータ連携や、CSV の加工を自動化したい。</p>
+            </li>
+            <li className="case-card">
+              <p className="case-label">開発</p>
+              <h3>集計作業の効率化</h3>
+              <p>給与計算や勤怠の集計に残っている手作業を減らしたい。</p>
+            </li>
+          </ul>
+          <div className="section-copy cases-note">
+            <p>小規模な改修から中規模の開発まで承ります。設計だけ、デザインだけのご依頼も可能です。費用と期間の目安は、お話をうかがったうえでご提案します。全国対応、リモート中心です。</p>
           </div>
         </div>
       </section>
@@ -182,6 +226,10 @@ export default function HomeRoute() {
           <div className="section-head">
             <h2 lang="en">Contact</h2>
             <p>お問い合わせ</p>
+          </div>
+          <div className="section-copy contact-intro">
+            <p>内容が固まっていない段階でもかまいません。いまの作業の流れと、困っていることを分かる範囲でお書きください。従業員や顧客の氏名など、個人が分かるデータは書かないでください。</p>
+            <p>ご入力いただいた内容は、社内で保存・共有し、お問い合わせへの対応のために利用します。</p>
           </div>
           <form onSubmit={(event) => sendContact(event, INQUIRY_ENDPOINT_URL, {
             onSendingChange: setSending,

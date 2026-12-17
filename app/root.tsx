@@ -73,6 +73,7 @@ function Header() {
         </button>
         <nav className="desktop-nav" aria-label="Main navigation">
           <a href="/#services">サービス</a>
+          <a href="/#cases">ご相談の例</a>
           <a href="/#profile">会社概要</a>
           <a href="/#contact">お問い合わせ</a>
           <a className="github-btn" href="https://github.com/renjaku/www.renjaku.co.jp">
@@ -83,6 +84,9 @@ function Header() {
       <nav className="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
         <a href="/#services" onClick={() => setOpen(false)}>
           サービス
+        </a>
+        <a href="/#cases" onClick={() => setOpen(false)}>
+          ご相談の例
         </a>
         <a href="/#profile" onClick={() => setOpen(false)}>
           会社概要
