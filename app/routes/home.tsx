@@ -3,13 +3,15 @@ import type { MetaFunction } from "react-router";
 import site from "../data/site.json";
 import { InquiryReceiptDownload } from "../components/inquiry-receipt-download";
 import { formatDate, formatNumber } from "../lib/format";
+import { createPageMeta } from "../lib/meta";
 import { createSchemas } from "../lib/schema";
 import { sendContact, type ContactFeedback } from "../lib/send-contact";
 
-export const meta: MetaFunction = () => [
-  { title: site.title },
-  { name: "description", content: site.description },
-];
+export const meta: MetaFunction = () => createPageMeta(site, {
+  title: site.title,
+  description: site.description,
+  path: "/",
+});
 
 const INQUIRY_ENDPOINT_URL = import.meta.env.VITE_INQUIRY_ENDPOINT_URL || "";
 

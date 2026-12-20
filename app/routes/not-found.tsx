@@ -1,9 +1,13 @@
 import type { MetaFunction } from "react-router";
 import site from "../data/site.json";
+import { createPageMeta } from "../lib/meta";
 
+// 404.html は任意の URL で配信されるため、canonical と og:url は出力しない。
 export const meta: MetaFunction = () => [
-  { title: `ページが見つかりません - ${site.title}` },
-  { name: "description", content: site.description },
+  ...createPageMeta(site, {
+    title: `ページが見つかりません - ${site.title}`,
+    description: site.description,
+  }),
   { name: "robots", content: "noindex" },
 ];
 
