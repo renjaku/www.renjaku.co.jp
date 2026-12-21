@@ -75,6 +75,13 @@ export default function HomeRoute() {
               </p>
             </article>
           </div>
+          <div className="section-copy services-note">
+            <p>
+              無料の業務ツール：
+              <a href="https://tools.renjaku.co.jp/">RENJAKU Tools</a>
+              （給与支払報告書の CSV 作成を支援。会員登録不要）
+            </p>
+          </div>
         </div>
       </section>
 
