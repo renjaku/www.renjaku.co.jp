@@ -39,11 +39,11 @@ export default function HomeRoute() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="container">
           <h1 id="hero-title">
-            デザインや<wbr />システム開発を<br />
+            システム開発や<wbr />デザインを<br />
             承っております
           </h1>
           <p>
-            デザインと開発を手がける少人数のチームです。Webサイトや業務システムを、構想から実装まで一緒につくります。
+            開発とデザインを手がける少人数のチームです。Web サイトや業務システム、AI を活用した仕組みを、構想から実装まで一緒に作ります。
           </p>
           <a className="cta-btn" href="#contact">
             お問い合わせ <span aria-hidden="true">→</span>
@@ -61,9 +61,9 @@ export default function HomeRoute() {
             <article className="service-card">
               <p className="emoji">🛠️</p>
               <h3>システム開発</h3>
-              <p className="meta">Python / TypeScript / etc.</p>
+              <p className="meta">Web / 業務システム / AI 活用 / etc.</p>
               <p>
-                Webアプリケーションや業務システムの設計・開発を承ります。事業の規模と予算に合った、保守しやすいシステムをつくります。
+                Web アプリケーションや業務システムの設計・開発を承ります。事業の規模と予算に合った、保守しやすいシステムを構築します。生成 AI や AI エージェントを組み込んだ開発にも対応しており、MCP サーバーの開発や自社業務での活用実績があります。
               </p>
             </article>
             <article className="service-card">
@@ -71,7 +71,7 @@ export default function HomeRoute() {
               <h3>デザイン</h3>
               <p className="meta">Web / アプリ / ロゴ / etc.</p>
               <p>
-                ウェブサイトのデザインからロゴ制作、アプリのUIデザインまで幅広く対応いたします。
+                ウェブサイトのデザインからロゴ制作、アプリの UI デザインまで幅広く対応いたします。事業の規模と予算に合った、運用しやすいデザインを提案します。生成 AI を活用したデザイン提案にも対応いたします。
               </p>
             </article>
           </div>
@@ -86,9 +86,9 @@ export default function HomeRoute() {
           </div>
           <ul className="case-cards">
             <li className="case-card">
-              <p className="case-label">デザイン・開発</p>
+              <p className="case-label">開発・デザイン</p>
               <h3>サイト制作・リニューアル</h3>
-              <p>Web サイトを新しくつくりたい、今のサイトを見直したい。</p>
+              <p>Web サイトを新しく作りたい、今のサイトを見直したい。</p>
             </li>
             <li className="case-card">
               <p className="case-label">デザイン</p>
@@ -108,16 +108,16 @@ export default function HomeRoute() {
             <li className="case-card">
               <p className="case-label">開発</p>
               <h3>データ連携・自動化</h3>
-              <p>業務サービスどうしのデータ連携や、CSV の加工を自動化したい。</p>
+              <p>業務サービス同士のデータ連携や、CSV の加工、給与計算・勤怠の集計に残っている手作業を自動化・効率化したい。</p>
             </li>
             <li className="case-card">
-              <p className="case-label">開発</p>
-              <h3>集計作業の効率化</h3>
-              <p>給与計算や勤怠の集計に残っている手作業を減らしたい。</p>
+              <p className="case-label">開発・デザイン</p>
+              <h3>生成 AI・AI エージェント活用</h3>
+              <p>生成 AI や AI エージェントを業務に取り入れたいが、進め方が分からない。</p>
             </li>
           </ul>
           <div className="section-copy cases-note">
-            <p>小規模な改修から中規模の開発まで承ります。設計だけ、デザインだけのご依頼も可能です。費用と期間の目安は、お話をうかがったうえでご提案します。全国対応、リモート中心です。</p>
+            <p>小規模な改修から中規模の開発まで承ります。設計だけ、デザインだけのご依頼も可能です。費用と期間の目安は、お話を伺った上でご提案します。全国対応、リモート中心です。</p>
           </div>
         </div>
       </section>
@@ -230,8 +230,8 @@ export default function HomeRoute() {
             <p>お問い合わせ</p>
           </div>
           <div className="section-copy contact-intro">
-            <p>内容が固まっていない段階でもかまいません。いまの作業の流れと、困っていることを分かる範囲でお書きください。従業員や顧客の氏名など、個人が分かるデータは書かないでください。</p>
-            <p>ご入力いただいた内容は、社内で保存・共有し、お問い合わせへの対応のために利用します。</p>
+            <p>内容が固まっていない段階でもかまいません。今の作業の流れと、困っていることを分かる範囲でお書きください。ご自身以外の従業員や顧客の氏名など、個人が分かる情報は書かないでください。</p>
+            <p>ご入力いただいた情報は、社内で適切に保管・共有し、お問い合わせへの対応のみに利用します。</p>
           </div>
           <form onSubmit={(event) => sendContact(event, INQUIRY_ENDPOINT_URL, {
             onSendingChange: setSending,
